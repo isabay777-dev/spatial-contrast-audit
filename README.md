@@ -54,3 +54,9 @@ The [exploratory follow-up](analysis/README.md) found 1,386 shared decisions wit
 - [Data and credits](docs/DATA_AND_RIGHTS.md) explains the scope of this software release, privacy and AI assistance. No human study tables, linked records, case predictions or language-model weights are included.
 
 These tests concern artificially hidden expression measurements. They do not establish anatomical boundaries, clinical utility or performance in naturally damaged tissue.
+
+## Citation and reuse
+
+Issabay Yesmagambetov (2026). *Spatial contrast audit for masked spatial transcriptomics*, version 2.0.0 [Software]. [GitHub](https://github.com/isabay777-dev/spatial-contrast-audit). See [CITATION.cff](CITATION.cff).
+
+Original code uses the [MIT licence](LICENSE). Original documentation and figures use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Study materials and third-party works retain their own terms. Please credit the relevant [data sources](docs/DATA_AND_RIGHTS.md).

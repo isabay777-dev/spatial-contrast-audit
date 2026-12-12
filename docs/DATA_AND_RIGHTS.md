@@ -19,7 +19,7 @@ Within the available records, the study excluded duplicate and overlapping known
 
 ## Scope of reuse
 
-No additional permission to reuse the original software or documentation is granted by this release. No licence to human data, model weights, external software or third-party material is granted here. Check applicable terms and research oversight before using study data. This software has no clinical indication. The software release is separate from any scientific article.
+Copyright © 2026 Issabay Yesmagambetov. The original source code is distributed under the [MIT licence](../LICENSE). Original documentation, explanatory text and figures are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit the author and the version of this project, link to the licence and indicate changes. These terms apply to the respective original contributions only. No licence to human data, model weights, external software or third-party material is granted here. Check applicable terms and research oversight before using study data. This software has no clinical indication. The software release is separate from any scientific article.
 
 AI assistance was used for data handling, code, analysis, verification and presentation. The five scored language-model controls are a separate experiment. They were evaluated locally using a limited prompt alphabet. These computational checks do not constitute external peer review.
 
