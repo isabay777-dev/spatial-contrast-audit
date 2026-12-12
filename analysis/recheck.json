@@ -1,0 +1,44 @@
+{
+  "donor_keys": 45,
+  "sections": 246,
+  "opportunities": 14772,
+  "slots": 1459,
+  "Patch_calls": 95,
+  "Patch_unsupported_calls": 9,
+  "Patch_failed_slots": 525,
+  "Patch_reversals": 14,
+  "Patch_GABA_chosen": 0,
+  "Patch_GABA_by_magnitude": 0,
+  "Patch_GABA_at_margin": 0,
+  "IDW_calls": 14,
+  "IDW_unsupported_calls": 0,
+  "IDW_failed_slots": 517,
+  "IDW_reversals": 15,
+  "IDW_GABA_chosen": 29,
+  "IDW_GABA_by_magnitude": 31,
+  "IDW_GABA_at_margin": 20,
+  "shared_decisions": 1386,
+  "max_abs_Patch_GABA": 0.433234,
+  "max_abs_IDW_GABA": 0.68189,
+  "compact_scale_max_abs_error_below_1e_12": true,
+  "difference_pp": 0.5483207676490747,
+  "bootstrap_100000_pp": [
+    -0.19907430662221712,
+    1.332398316970547
+  ],
+  "donors_fewer_same_more_Patch": [
+    8,
+    22,
+    15
+  ],
+  "section_draws_10000_pp": [
+    -2.3346303501945527,
+    -0.40160642570281124,
+    1.1857707509881423
+  ],
+  "draws_fewer_same_more_Patch": [
+    6391,
+    1496,
+    2113
+  ]
+}

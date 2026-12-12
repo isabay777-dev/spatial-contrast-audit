@@ -33,6 +33,10 @@ This evaluates two fixed models from the supplied [coefficients](demo/interior.j
 
 Recreate the two plots with `python3 -B figures/plots.py` using ReportLab 4.4.9. Read the [captions](figures/captions.md) for the distinction between the planned comparison and exploratory checks. The plotting inputs include analyses beyond the primary two-model command. The larger 17-method refit has [additional input requirements](research/INPUTS.md).
 
+## Verify the decisions a second way
+
+The [follow-up check](analysis/RECHECK.md) uses the same forecasts, an alternative implementation of the ranking rule and 100,000 paired donor resamples. It also tests how selecting one section per donor changes the comparison and why the GABA-related panel was absent. This addition is available on the main branch after v2.0.0.
+
 ## Measured results
 
 The reserved prefrontal series [GSE313918](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE313918) supplied 246 sections from 45 donor keys. Four panels in 3,693 hidden disks gave 14,772 contrast opportunities. A claim needs a measured difference of at least 0.5 log₂ units in the selected direction to count as supported. A smaller difference or a strong reversal counts as a failure.
