@@ -6,6 +6,7 @@ authors:
   - family-names: "Yesmagambetov"
     given-names: "Issabay"
 version: "2.0.0"
+doi: "10.5281/zenodo.25130643"
 date-released: 2026-12-12
 repository-code: "https://github.com/isabay777-dev/spatial-contrast-audit"
 keywords:

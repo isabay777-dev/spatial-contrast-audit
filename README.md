@@ -1,6 +1,6 @@
 # Can a spatial prediction support a claim about a missing patch?
 
-A benchmark for signed expression contrasts in spatial transcriptomics · version 2.0.0
+A benchmark for signed expression contrasts in spatial transcriptomics · version 2.0.0 · [Zenodo DOI 10.5281/zenodo.25130643](https://doi.org/10.5281/zenodo.25130643)
 
 A predictor sees a ring of tissue surrounding a gap. If it reports higher expression on the right, how often do the hidden measurements support that direction **and** a minimum difference? The benchmark hides measured spots, excludes an extra ring and checks the answer against the original counts.
 
@@ -57,6 +57,6 @@ These tests concern artificially hidden expression measurements. They do not est
 
 ## Citation and reuse
 
-Issabay Yesmagambetov (2026). *Spatial contrast audit for masked spatial transcriptomics*, version 2.0.0 [Software]. [GitHub](https://github.com/isabay777-dev/spatial-contrast-audit). See [CITATION.cff](CITATION.cff).
+Issabay Yesmagambetov (2026). *Spatial contrast audit for masked spatial transcriptomics*, version 2.0.0 [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25130643](https://doi.org/10.5281/zenodo.25130643). See [CITATION.cff](CITATION.cff).
 
 Original code uses the [MIT licence](LICENSE). Original documentation and figures use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Study materials and third-party works retain their own terms. Please credit the relevant [data sources](docs/DATA_AND_RIGHTS.md).
