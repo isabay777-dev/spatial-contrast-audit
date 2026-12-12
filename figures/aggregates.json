@@ -1,0 +1,306 @@
+{
+  "seed": 459720337,
+  "threshold": {
+    "Patch": {
+      "calls": 95,
+      "called_donors": 29,
+      "bad": 9,
+      "weak": 9,
+      "opposite": 0,
+      "signals": 3130,
+      "eligible": 14772,
+      "risk": 0.09473684210526316,
+      "call_rate": 0.006431085838072028,
+      "detection": 0.027476038338658148,
+      "mae": 0.2650069896198978,
+      "lo": 0.029411764705882353,
+      "hi": 0.17582417582417584,
+      "coverage": 0.9709585702680747
+    },
+    "IDW": {
+      "calls": 14,
+      "called_donors": 8,
+      "bad": 0,
+      "weak": 0,
+      "opposite": 0,
+      "signals": 3130,
+      "eligible": 14772,
+      "risk": 0.0,
+      "call_rate": 0.0009477389656106146,
+      "detection": 0.0044728434504792336,
+      "mae": 0.2610407343899077,
+      "lo": 0.0,
+      "hi": 0.0,
+      "coverage": 0.9719740048740861
+    }
+  },
+  "calibration": [
+    {
+      "model": "Patch",
+      "parameters": "original",
+      "calibration": "original",
+      "calls": 168,
+      "supported": 150,
+      "weak": 18,
+      "opposite": 0,
+      "donor_keys": 37
+    },
+    {
+      "model": "Patch",
+      "parameters": "original",
+      "calibration": "expanded",
+      "calls": 39,
+      "supported": 37,
+      "weak": 2,
+      "opposite": 0,
+      "donor_keys": 18
+    },
+    {
+      "model": "IDW",
+      "parameters": "original",
+      "calibration": "original",
+      "calls": 108,
+      "supported": 96,
+      "weak": 12,
+      "opposite": 0,
+      "donor_keys": 30
+    },
+    {
+      "model": "IDW",
+      "parameters": "original",
+      "calibration": "expanded",
+      "calls": 14,
+      "supported": 14,
+      "weak": 0,
+      "opposite": 0,
+      "donor_keys": 8
+    },
+    {
+      "model": "Patch",
+      "parameters": "expanded",
+      "calibration": "original",
+      "calls": 308,
+      "supported": 274,
+      "weak": 34,
+      "opposite": 0,
+      "donor_keys": 40
+    },
+    {
+      "model": "Patch",
+      "parameters": "expanded",
+      "calibration": "expanded",
+      "calls": 95,
+      "supported": 86,
+      "weak": 9,
+      "opposite": 0,
+      "donor_keys": 29
+    },
+    {
+      "model": "IDW",
+      "parameters": "expanded",
+      "calibration": "original",
+      "calls": 108,
+      "supported": 96,
+      "weak": 12,
+      "opposite": 0,
+      "donor_keys": 30
+    },
+    {
+      "model": "IDW",
+      "parameters": "expanded",
+      "calibration": "expanded",
+      "calls": 14,
+      "supported": 14,
+      "weak": 0,
+      "opposite": 0,
+      "donor_keys": 8
+    }
+  ],
+  "budgets": [
+    {
+      "quota": 5,
+      "ranking": "confidence",
+      "slots": 721,
+      "Patch": {
+        "unsupported": 165,
+        "weak": 159,
+        "opposite": 6,
+        "supported": 556
+      },
+      "IDW": {
+        "unsupported": 158,
+        "weak": 152,
+        "opposite": 6,
+        "supported": 563
+      },
+      "difference": 0.009708737864077669,
+      "lo": 0.0,
+      "hi": 0.02
+    },
+    {
+      "quota": 10,
+      "ranking": "confidence",
+      "slots": 1459,
+      "Patch": {
+        "unsupported": 525,
+        "weak": 511,
+        "opposite": 14,
+        "supported": 934
+      },
+      "IDW": {
+        "unsupported": 517,
+        "weak": 502,
+        "opposite": 15,
+        "supported": 942
+      },
+      "difference": 0.0054832076764907475,
+      "lo": -0.0019776199553694887,
+      "hi": 0.013284429800211224
+    },
+    {
+      "quota": 20,
+      "ranking": "confidence",
+      "slots": 2934,
+      "Patch": {
+        "unsupported": 1544,
+        "weak": 1500,
+        "opposite": 44,
+        "supported": 1390
+      },
+      "IDW": {
+        "unsupported": 1526,
+        "weak": 1470,
+        "opposite": 56,
+        "supported": 1408
+      },
+      "difference": 0.006134969325153374,
+      "lo": 0.0007086858848448582,
+      "hi": 0.011588800519898496
+    },
+    {
+      "quota": 10,
+      "ranking": "magnitude",
+      "slots": 1459,
+      "Patch": {
+        "unsupported": 524,
+        "weak": 510,
+        "opposite": 14,
+        "supported": 935
+      },
+      "IDW": {
+        "unsupported": 524,
+        "weak": 508,
+        "opposite": 16,
+        "supported": 935
+      },
+      "difference": 0.0,
+      "lo": -0.007561436672967864,
+      "hi": 0.007616317764832614
+    }
+  ],
+  "panels": [
+    {
+      "panel": "myelin",
+      "model": "Patch",
+      "eligible": 3693,
+      "signals": 842,
+      "slots": 672,
+      "supported": 447,
+      "weak": 221,
+      "opposite": 4,
+      "failures": 225
+    },
+    {
+      "panel": "synaptic",
+      "model": "Patch",
+      "eligible": 3693,
+      "signals": 717,
+      "slots": 383,
+      "supported": 232,
+      "weak": 146,
+      "opposite": 5,
+      "failures": 151
+    },
+    {
+      "panel": "astroglial",
+      "model": "Patch",
+      "eligible": 3693,
+      "signals": 818,
+      "slots": 404,
+      "supported": 255,
+      "weak": 144,
+      "opposite": 5,
+      "failures": 149
+    },
+    {
+      "panel": "GABA_related",
+      "model": "Patch",
+      "eligible": 3693,
+      "signals": 753,
+      "slots": 0,
+      "supported": 0,
+      "weak": 0,
+      "opposite": 0,
+      "failures": 0
+    },
+    {
+      "panel": "myelin",
+      "model": "IDW",
+      "eligible": 3693,
+      "signals": 842,
+      "slots": 630,
+      "supported": 435,
+      "weak": 191,
+      "opposite": 4,
+      "failures": 195
+    },
+    {
+      "panel": "synaptic",
+      "model": "IDW",
+      "eligible": 3693,
+      "signals": 717,
+      "slots": 380,
+      "supported": 232,
+      "weak": 142,
+      "opposite": 6,
+      "failures": 148
+    },
+    {
+      "panel": "astroglial",
+      "model": "IDW",
+      "eligible": 3693,
+      "signals": 818,
+      "slots": 420,
+      "supported": 267,
+      "weak": 148,
+      "opposite": 5,
+      "failures": 153
+    },
+    {
+      "panel": "GABA_related",
+      "model": "IDW",
+      "eligible": 3693,
+      "signals": 753,
+      "slots": 29,
+      "supported": 8,
+      "weak": 21,
+      "opposite": 0,
+      "failures": 21
+    }
+  ],
+  "additional_patch_calls": {
+    "total": 81,
+    "supported": 72,
+    "weak": 9,
+    "opposite": 0
+  },
+  "dropped_after_recalibration": {
+    "supported": 188,
+    "weak": 25,
+    "opposite": 0
+  },
+  "balanced_expected_failures": [
+    653.0,
+    657.0
+  ]
+}

@@ -1,0 +1,7 @@
+fit	role	keys	active_keys	sections	eligible	active_holes	targets_repeated	distinct_targets	distinct_visible	distinct_union
+original	train	2	2	6	23278	265	14944	9037	16539	19160
+original	tune	1	1	3	11848	40	2440	2440	4334	6574
+original	cal	2	2	6	21367	242	13429	8122	14976	16983
+expanded	train	39	39	43	247227	2213	127082	75909	145789	165285
+expanded	tune	19	19	33	117365	393	23973	23973	41980	63988
+expanded	cal	38	38	53	228049	2664	148402	89799	167872	189660

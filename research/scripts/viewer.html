@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioAI 10 · Spatial expression audit</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#172f35;--teal:#17645c;--gold:#94521c;--rule:#cfd9d5;--dim:#4d6466}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1190px;margin:auto;padding:34px 28px}header{border-top:4px solid var(--teal);padding-top:14px}
+.eyebrow,th,label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:650;color:var(--dim)}
+h1{font:500 clamp(30px,4.25vw,54px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:22px 0 13px;max-width:980px}
+p{max-width:885px;margin:0 0 18px}.ctrl{display:flex;align-items:end;flex-wrap:wrap;gap:13px;margin:29px 0 18px}
+select{display:block;margin-top:5px;max-width:100%;font-family:inherit;font-weight:500;font-size:15px;background:white;border:1px solid #9bafab;padding:9px;color:var(--ink);border-radius:3px}label{display:block;max-width:100%}
+#counts{font:22px/1.4 Georgia,serif;color:var(--teal);margin:2px 0 12px}
+.wrap{overflow:auto;background:white;border-top:2px solid var(--ink)}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 10px;border-bottom:1px solid #dee5e2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}
+tbody tr:hover td{background:#eff6f4}td:first-child{font-weight:600}tr.group td{background:#e6eeea;font-size:12px;color:var(--teal);letter-spacing:.04em;text-align:left}td.bar{position:relative;min-width:124px}td.bar span{display:block;background:#f4dcc9;height:6px;margin-top:3px;position:absolute;left:10px;bottom:4px;max-width:90%}
+.note{font-size:14px;color:var(--dim);max-width:900px;margin-top:14px}#interpret{color:var(--gold);font-size:14px;margin-bottom:15px}.foot{margin-top:22px;border-top:1px solid var(--rule);padding-top:12px}
+@media(max-width:650px){main{padding:16px 12px}td,th{padding:8px}label{width:100%}select{width:100%}}@media print{main{padding:0}td,th{padding:4px}table{font-size:11px}.wrap{overflow:visible}h1{font-size:32px}}
+</style><main>
+<header><div class="eyebrow">BioAI 10 &nbsp; / &nbsp; Research audit &nbsp; / &nbsp; 12 December 2026</div>
+<h1>Which predicted contrasts hold up inside a masked region?</h1>
+<p>Each model estimates a difference in expression between the right and left sides of an unseen patch. The held-out measurement must reach 0.5 log₂ units in the predicted direction to support the claim.</p></header>
+<div class="ctrl">
+<label>Evaluation set<select id="cohort"></select></label>
+<label>Decision rule<select id="rule"><option value="0.1">Top 10% per donor</option><option value="threshold">At least 95% confidence</option><option value="0.05">Top 5% per donor</option><option value="0.2">Top 20% per donor</option></select></label>
+<label>Comparison<select id="mode"><option value="primary">All 17 methods</option><option value="scale_sensitivity">Train-fitted slope sensitivity</option></select></label>
+</div>
+<div id="counts"></div><p id="interpret"></p>
+<div class="wrap"><table aria-label="Method comparison"><thead id="heads"></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="legend"></p>
+<p class="note">Coverage is the fraction of measurements inside nominal 95% two-sided predictive intervals. MAE is mean absolute error in log₂ units. Uncertainty limits resample donor keys 10,000 times and omit undefined draws. Few donors or calls can make these limits unreliable. A dash indicates an unavailable estimate.</p>
+<p class="note">The five language models were evaluated locally with a restricted choice alphabet. The three inputs contain quantized differences in horizontal bands. BandMean has the same information. The optional sensitivity fits a slope from training labels and can reverse the direction. All five unscaled language models remain below the decision margin.</p>
+<p class="foot note">The original, expanded and higher-density fits share the same prefrontal test. The one-section view is a subset. High-definition views reuse a single specimen at two resolutions. Never add counts across these views. The outcome concerns observed gene expression. It does not identify anatomical boundaries.</p>
+</main>
+<script>
+const data=DATA_OBJECT;
+const id=x=>document.getElementById(x),num=x=>x==null?'—':x.toLocaleString('en-US'),pct=x=>x==null?'—':(100*x).toFixed(1)+'%',ci=v=>v?.lo==null?'—':pct(v.lo)+' – '+pct(v.hi);
+const controls=['Qwen','DeepSeek','Ministral','Gemma','LFM'];
+const names={Mean:'Visible mean',Plane:'Plane',Harmonic:'Harmonic',GP:'Gaussian process',Patch:'Patch',Neighbors:'6 nearest + ties',Huber:'Huber plane',Spline:'Thin-plate spline',JointRidge:'Joint ridge',Trees:'Randomized trees',BandMean:'BandMean',Qwen:'Qwen 3.5 · 4B',DeepSeek:'DeepSeek R1 Distill · 7B',Ministral:'Ministral 3 · 8B',Gemma:'Gemma 4 · 12B',LFM:'LFM 2.5 · 1.2B'};
+Object.entries(data).forEach(([k,v])=>id('cohort').add(new Option(v.label,k)));
+function show(){
+ const set=data[id('cohort').value],rule=id('rule').value,thr=rule==='threshold',mode=id('mode').value;
+ const R=set.rows.filter(x=>x.analysis===mode),n=R[0];
+ id('counts').textContent=[num(n.donors)+' donor keys',num(set.sections)+' scored sections',num(set.holes)+' gaps',num(n.eligible)+' panel contrasts'].join('   ·   ');
+ id('interpret').textContent=n.donors<3?'This is a technical stress test. Independent donor uncertainty is unavailable.':id('cohort').value==='DenseAtlas'?'Exploratory training-density fit on the same 39 training keys. It keeps all geometrically eligible centers.':id('cohort').value.startsWith('Big')?'Expanded development uses other cohorts. Evaluate this fit on the reserved prefrontal cohort only.':'The original fit uses two training donors, one tuning donor and two calibration donors.';
+ id('heads').innerHTML='<tr>'+['Method',thr?'Calls':'Filled / quota',thr?'Unsupported':'Failed slots','Opposite',thr?'Risk':'Failure rate','95% bootstrap','Coverage','MAE'].map(t=>'<th>'+t+'</th>').join('')+'</tr>';
+ let html='',last='';
+ for(const x of R){
+ const a=thr?x:x.rank[rule],r=thr?x.risk:a?.failure,group=controls.includes(x.method)?'General language models · compressed input':x.method==='BandMean'&&mode!=='primary'?'Matched input rule':'Spatial predictors and controls';
+ if(group!==last) html+='<tr class="group"><td colspan="8">'+group+'</td></tr>';last=group;
+ let vals=[names[x.method]??x.method,thr?num(x.calls):a?num(a.filled)+' / '+num(a.quota):'—',thr?num(x.bad):a?num(a.unsupported+a.unfilled):'—',num(a?.opposite),pct(r),ci(a),pct(x.coverage),x.mae.toFixed(3)];
+ html+='<tr>'+vals.map((q,i)=>i===4?'<td class="bar">'+q+'<span style="width:'+((r??0)*86)+'%"></span></td>':'<td>'+q+'</td>').join('')+'</tr>';
+ }
+ id('rows').innerHTML=html;
+ id('legend').textContent=thr?'Risk is the fraction of calls that fail the directional margin. Zero calls give undefined risk. Opposite counts meet the margin in the reverse direction.':'Within each donor, rank nonzero predictions by confidence. Failed slots include unsupported directions and any unfilled quota. The visible mean never predicts a direction. The quota rounds down per donor.';
+}
+document.querySelectorAll('select').forEach(x=>x.addEventListener('change',show));show();
+</script></html>

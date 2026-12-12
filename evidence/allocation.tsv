@@ -1,0 +1,16 @@
+first	second	allocation	slots_each	first_supported	first_weak	first_opposite	second_supported	second_weak	second_opposite	expected_first_failures	expected_second_failures	min_failure_gap	max_failure_gap	ties_across_remainder_checks
+BigAtlas.Patch	BigAtlas.IDW	first	1459	934.0	511.0	14.0	940.0	504.0	15.0	525.0	519.0	6	6	0
+BigAtlas.Patch	BigAtlas.IDW	second	1459	934.0	511.0	14.0	942.0	502.0	15.0	525.0	517.0	8	8	0
+BigAtlas.Patch	BigAtlas.IDW	equal	1459	806.0	616.75	36.25	802.0	624.5	32.5	653.0	657.0	-15	6	0
+Atlas.Patch	Atlas.IDW	first	1459	936.0	509.0	14.0	934.0	511.0	14.0	523.0	525.0	-2	-2	0
+Atlas.Patch	Atlas.IDW	second	1459	929.0	512.0	18.0	937.0	507.0	15.0	530.0	522.0	8	8	0
+Atlas.Patch	Atlas.IDW	equal	1459	801.75	615.75	41.5	802.0	624.5	32.5	657.25	657.0	-14	15	0
+DenseAtlas.Patch	DenseAtlas.IDW	first	1459	933.0	513.0	13.0	939.0	505.0	15.0	526.0	520.0	6	6	0
+DenseAtlas.Patch	DenseAtlas.IDW	second	1459	936.0	509.0	14.0	942.0	502.0	15.0	523.0	517.0	6	6	0
+DenseAtlas.Patch	DenseAtlas.IDW	equal	1459	805.75	616.75	36.5	802.0	624.5	32.5	653.25	657.0	-16	6	0
+BigAtlas.Patch	Atlas.Patch	first	1459	934.0	511.0	14.0	936.0	509.0	14.0	525.0	523.0	2	2	0
+BigAtlas.Patch	Atlas.Patch	second	1459	932.0	513.0	14.0	936.0	509.0	14.0	527.0	523.0	4	4	0
+BigAtlas.Patch	Atlas.Patch	equal	1459	806.0	616.75	36.25	801.75	615.75	41.5	653.0	657.25	-16	9	0
+BigAtlas.IDW	Atlas.IDW	first	1459	942.0	502.0	15.0	942.0	502.0	15.0	517.0	517.0	0	0	0
+BigAtlas.IDW	Atlas.IDW	second	1459	937.0	507.0	15.0	937.0	507.0	15.0	522.0	522.0	0	0	0
+BigAtlas.IDW	Atlas.IDW	equal	1459	802.0	624.5	32.5	802.0	624.5	32.5	657.0	657.0	0	0	0

@@ -1,0 +1,88 @@
+{
+  "donor_keys": 45,
+  "sections": 246,
+  "eligible": 14772,
+  "signals": 3130,
+  "slots": 1459,
+  "IDW": {
+    "calls": 14,
+    "called_keys": 8,
+    "unsupported": 0,
+    "strong_reversals": 0,
+    "risk": 0.0,
+    "nondegenerate_risk_interval": null,
+    "unfilled": 0,
+    "failed_slots": 517,
+    "slot_reversals": 15,
+    "contrast_mae": 0.26104073438990777,
+    "interval_coverage": 0.9719740048740861,
+    "by_panel": {
+      "myelin": {
+        "signals": 842,
+        "chosen": 630,
+        "supported": 435
+      },
+      "synaptic": {
+        "signals": 717,
+        "chosen": 380,
+        "supported": 232
+      },
+      "astroglial": {
+        "signals": 818,
+        "chosen": 420,
+        "supported": 267
+      },
+      "GABA_related": {
+        "signals": 753,
+        "chosen": 29,
+        "supported": 8
+      }
+    }
+  },
+  "Patch": {
+    "calls": 95,
+    "called_keys": 29,
+    "unsupported": 9,
+    "strong_reversals": 0,
+    "risk": 0.09473684210526316,
+    "nondegenerate_risk_interval": [
+      0.029411764705882353,
+      0.17582417582417584
+    ],
+    "unfilled": 0,
+    "failed_slots": 525,
+    "slot_reversals": 14,
+    "contrast_mae": 0.2650069896198978,
+    "interval_coverage": 0.9709585702680747,
+    "by_panel": {
+      "myelin": {
+        "signals": 842,
+        "chosen": 672,
+        "supported": 447
+      },
+      "synaptic": {
+        "signals": 717,
+        "chosen": 383,
+        "supported": 232
+      },
+      "astroglial": {
+        "signals": 818,
+        "chosen": 404,
+        "supported": 255
+      },
+      "GABA_related": {
+        "signals": 753,
+        "chosen": 0,
+        "supported": 0
+      }
+    }
+  },
+  "shared_slots": 1386,
+  "shared_sign_changes": 0,
+  "shared_calls": 14,
+  "difference_pp": 0.5483207676490747,
+  "paired_95_pp": [
+    -0.19776199553694876,
+    1.328442980021121
+  ]
+}

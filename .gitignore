@@ -1,0 +1,46 @@
+# macOS metadata
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+# local runs and credentials
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.key
+*.pem
+*.p12
+*.sqlite
+*.h5*
+*.npz
+*.npy
+*.gguf
+*.gz
+*.zip
+*.tar
+.ipynb_checkpoints/
+data/
+private/
+checks/
+archives/
+inputs/
+results/
+logs/
+# Only aggregate TSV files under reviewed directories belong here.
+*.tsv
+!evidence/*.tsv
+!analysis/input_hashes.tsv
+!docs/weights_verified.tsv
+
+# Keep resource forks ignored even for aggregate tables.
+._*
+*.soft
+*.zst
+*.h5ad
+*.tar.*
+*.csv
+*.part
+*.rds
+*.RData
